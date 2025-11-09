@@ -14,9 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
-        colorScheme: const ColorScheme.dark(
-          primary: Colors.purpleAccent,
-        ),
+        colorScheme: const ColorScheme.dark(primary: Colors.purpleAccent),
       ),
       home: const MyHomePage(),
     );
@@ -26,8 +24,18 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
 
-  void _onEditProfile() {
+  // Fungsi aksi tombol
+  void _onEditProfile(BuildContext context) {
+    // Menampilkan pesan di konsol
     print("Tombol Edit Profile berhasil diklik");
+
+    // Menampilkan SnackBar di layar
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Halo Afrozic! Kamu menekan tombol Edit Profile.'),
+        duration: Duration(seconds: 2),
+      ),
+    );
   }
 
   @override
@@ -36,17 +44,14 @@ class MyHomePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Profil Mahasiswa'),
         centerTitle: true,
-        backgroundColor: Colors.deepPurple[800],
+        backgroundColor: const Color(0xFF2F343F),
       ),
       body: Container(
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xFF001F3F), // dark blue
-              Color(0xFF3B0066), // dark purple
-            ],
+            colors: [Color.fromARGB(255, 74, 54, 152), Color(0xFF404040)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -55,13 +60,14 @@ class MyHomePage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // FOTO PROFIL DARI URL
-              CircleAvatar(
+              // FOTO PROFIL
+              const CircleAvatar(
                 radius: 60,
-                backgroundImage: const AssetImage('assets/images/profile.jpg'),
-                backgroundColor: Colors.transparent,
+                backgroundImage: AssetImage('assets/images/profile.jpg'),
               ),
               const SizedBox(height: 16),
+
+              // NAMA
               const Text(
                 'Rahmat Afrozi',
                 style: TextStyle(
@@ -70,28 +76,48 @@ class MyHomePage extends StatelessWidget {
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 12),
+
+              // NIM
+              const SizedBox(height: 8),
               const Text(
                 'NIM: 701230033',
-                style: TextStyle(
-                  fontSize: 22,
-                  color: Colors.white70,
+                style: TextStyle(fontSize: 20, color: Colors.white70),
+              ),
+
+              // DESKRIPSI SINGKAT DIRI
+              const SizedBox(height: 16),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 32),
+                child: Text(
+                  'Mahasiswa Sistem infromasi yang suka belajar tentang teknologi, desain, dan pengembangan aplikasi.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.white70,
+                    height: 1.4,
+                  ),
                 ),
               ),
+
               const SizedBox(height: 30),
-              ElevatedButton(
-                onPressed: _onEditProfile,
+
+              // TOMBOL AKSI
+              ElevatedButton.icon(
+                onPressed: () => _onEditProfile(context),
+                icon: const Icon(Icons.edit, color: Colors.white),
+                label: const Text(
+                  'Edit Profile',
+                  style: TextStyle(fontSize: 18, color: Colors.white),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.deepPurpleAccent,
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 14,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                ),
-                child: const Text(
-                  'Edit Profile',
-                  style: TextStyle(fontSize: 18, color: Colors.white),
                 ),
               ),
             ],
